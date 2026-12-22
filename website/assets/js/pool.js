@@ -15,7 +15,8 @@
   const DIFF_MULTIPLIER = 2 ** 32;
 
   const CPU_ARCHS = [
-    'avx2', 'sse2',
+    ['avx2', 'start.cpu-modern'],
+    ['sse2', 'start.cpu-compat'],
   ];
 
   const S = {
@@ -1201,10 +1202,10 @@
     archGrp.appendChild(txt('label', 'mp-gen-lbl', t('start.arch')));
     const archSel = mk('select', 'mp-gen-select');
     archSel.id = 'gen-arch';
-    CPU_ARCHS.forEach(a => {
+    CPU_ARCHS.forEach(([val, key]) => {
       const opt = document.createElement('option');
-      opt.value = a;
-      opt.textContent = a;
+      opt.value = val;
+      opt.textContent = t(key);
       archSel.appendChild(opt);
     });
     archGrp.appendChild(archSel);
