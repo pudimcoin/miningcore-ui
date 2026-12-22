@@ -234,7 +234,7 @@ a:hover { text-decoration: underline; }
 .mp-metric-lbl { color: var(--text-muted); white-space: nowrap; }
 .mp-metric-val {
   font-family: var(--font-mono); font-size: 0.78rem;
-  color: var(--text); text-align: right; word-break: break-all;
+  color: var(--text); text-align: right; white-space: nowrap; flex-shrink: 0;
 }
 .mp-metric-val.accent  { color: var(--tab-active); font-weight: 600; }
 .mp-metric-val.ok      { color: var(--status-ok); }

@@ -5,28 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="referrer" content="no-referrer">
   <!-- PWA -->
-  <meta name="description" content="Bitweb Mining Pool">
+  <meta name="description" content="Pudimcoin Mining Pool">
   <meta name="theme-color" content="#131f33">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="BTE Pool">
-  <link rel="icon" type="image/svg+xml" href="assets/images/bte.svg">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/bte-icon-180.png">
-  <link rel="apple-touch-icon" sizes="192x192" href="assets/images/bte-icon-192.png">
+  <meta name="apple-mobile-web-app-title" content="PUDIM Pool">
+  <link rel="icon" type="image/png" href="assets/images/pudim-icon-128.png">
+  <link rel="apple-touch-icon" sizes="128x128" href="assets/images/pudim-icon-128.png">
+  <link rel="apple-touch-icon" sizes="256x256" href="assets/images/pudim-icon-256.png">
   <link rel="manifest" href="manifest.json">
-  <title>Bitweb Mining Pool</title>
-  <!-- https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.8/css/bootstrap.min.css -->
-  <link rel="stylesheet" href="assets/css/bootstrap.min.css"
-    integrity="sha512-2bBQCjcnw658Lho4nlXJcc6WkV/UxpE/sAokbXPxQNGqmNdQrWqtw26Ns9kFF/yG792pKR1Sx8/Y1Lf1XN4GKA=="
-    crossorigin="anonymous">
-  <!-- https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css -->
-  <link rel="stylesheet" href="assets/css/all.min.css"
-    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
-    crossorigin="anonymous">
-  <link rel="stylesheet" href="assets/css/pool.css"
-    integrity="sha512-2OVJWFJiAP7TG+GfTBZpWfnTvE5WWCUN7mb1KdvKNfgfy31ujSxutZN5s0Oz0M3aJVla+/hCS3oo7xh3NYux4w=="
-    crossorigin="anonymous">
+  <title>Pudimcoin Mining Pool</title>
+  <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/pool.css">
 </head>
 <body>
 
@@ -35,8 +27,8 @@
     <div class="container-xl d-flex align-items-center justify-content-between gap-2 flex-wrap">
 
       <a class="mp-brand" href="#">
-        <span>Bitweb Mining Pool</span>
-        <span class="mp-brand-sub">Pool</span>
+        <span>Pudimcoin Pool</span>
+        <span class="mp-brand-sub">Scrypt</span>
         <span class="mp-ws-dot" id="ws-dot" title="WebSocket"></span>
       </a>
 
@@ -59,7 +51,7 @@
         <div class="dropdown">
           <button class="mp-nav-btn dropdown-toggle" type="button" id="lang-select"
                   data-bs-toggle="dropdown" aria-expanded="false" aria-label="Language">
-            <span id="lang-label">EN</span>
+            <span id="lang-label">PT</span>
           </button>
           <ul class="dropdown-menu dropdown-menu-end mp-nav-menu" id="lang-menu"></ul>
         </div>
@@ -153,9 +145,9 @@
   <!-- FOOTER -->
   <footer class="mp-footer">
     <div class="container-xl mp-footer-inner">
-      <a class="mp-footer-link" href="https://github.com/bitweb-project/miningcore-ui" target="_blank" rel="noopener noreferrer">
+      <a class="mp-footer-link" href="https://github.com/pudimcoin/miningcore-ui" target="_blank" rel="noopener noreferrer">
         <i class="fa-brands fa-github"></i>
-        <span>Bitweb</span>
+        <span>Pudimcoin</span>
       </a>
     </div>
   </footer>
@@ -164,19 +156,10 @@
   <div class="mp-toasts" id="mp-toasts" aria-live="polite" aria-atomic="false"></div>
 
   <!-- SCRIPTS -->
-  <!-- https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.8/js/bootstrap.bundle.min.js -->
-  <script src="assets/js/bootstrap.bundle.min.js"
-    integrity="sha512-HvOjJrdwNpDbkGJIG2ZNqDlVqMo77qbs4Me4cah0HoDrfhrbA+8SBlZn1KrvAQw7cILLPFJvdwIgphzQmMm+Pw=="
-    crossorigin="anonymous"></script>
-  <script src="assets/js/theme.js"
-    integrity="sha512-LM64DBXhpsFAmOuoXxWJjqHQXn2ddPQt+LnW3ig1R9TP01PGY/Uky1zMMQNbpj+3KnE1VP4EWe9QX5StBiPMgw=="
-    crossorigin="anonymous"></script>
-  <script src="assets/js/multilangpool.js"
-    integrity="sha512-KT9NUcscq5mp1X+L+1L3/4yUGACfcC9DYQECqsyO9EpkHdJikgyACP3Fy7OsDxJ5A5zJjVkg9jdEsICrEu6Ljw=="
-    crossorigin="anonymous"></script>
-  <script src="assets/js/pool.js"
-    integrity="sha512-XUZnVF8leQHRcqImnhVAIF9IcTafFsTQutFocUJWPqOdL3eaIKD0AyPJS9Q+ubSkpt6YUke73rsW37rEut2u5g=="
-    crossorigin="anonymous"></script>
+  <script src="assets/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/theme.js"></script>
+  <script src="assets/js/multilangpool.js"></script>
+  <script src="assets/js/pool.js"></script>
 
 </body>
 </html>

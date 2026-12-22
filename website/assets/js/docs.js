@@ -1,4 +1,4 @@
-/* docs.js -- Bitweb Pool API Documentation
+/* docs.js -- Pudimcoin Pool API Documentation
    Pure vanilla JS, IIFE, no innerHTML with user data, no eval */
 
 (function () {
@@ -8,7 +8,7 @@
   const LS_POOL = 'mp-pool';
 
   const cfg = {
-    baseUrl: localStorage.getItem('mc_base_url') || 'https://pool-api.bitwebcore.net',
+    baseUrl: localStorage.getItem('mc_base_url') || window.location.origin,
     poolId:  localStorage.getItem(LS_POOL)       || '',
   };
 
@@ -91,7 +91,7 @@
 
   /* -- WEBSOCKET BASE URL NORMALIZATION ----------------------- */
   function getWsBaseUrl(rawBaseUrl) {
-    const fallback = 'wss://pool-api.bitwebcore.net';
+    const fallback = window.location.origin.replace(/^http/, 'ws');
     const input = String(rawBaseUrl || '').trim();
     if (!input) return fallback;
 
@@ -669,7 +669,7 @@
     const pre = document.createElement('pre');
     pre.className = 'ep-example';
     const codeEx =
-`const ws = new WebSocket('ws://pool-api.bitwebcore.net/notifications?poolId=bte1');
+`const ws = new WebSocket('wss://your-pool-domain/notifications?poolId=pudim1');
 
 ws.onopen = () => console.log('connected');
 

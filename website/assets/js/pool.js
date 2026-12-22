@@ -19,7 +19,7 @@
   ];
 
   const S = {
-    base:           localStorage.getItem(LS_BASE) || 'https://pool-api.bitwebcore.net',
+    base:           localStorage.getItem(LS_BASE) || window.location.origin,
     poolId:         null,
     pool:           null,
     pollTimer:      null,
@@ -27,7 +27,7 @@
     bPage:          0,
     ws:             null,
     wsRetry:        0,
-    lang:           localStorage.getItem(LS_LANG) || 'en',
+    lang:           localStorage.getItem(LS_LANG) || 'pt',
     _switching:     false,
     _pendingPoolId: null,
     activeTab:      'overview',
@@ -532,8 +532,9 @@
       if (!coin?.symbol) { iconEl.appendChild(mk('i', 'fa-solid fa-cube')); }
       else {
         const img = document.createElement('img');
-        img.src = `assets/images/${safe(coin.symbol).toLowerCase()}.svg`;
+        img.src = 'assets/images/pudim-icon-128.png';
         img.alt = safe(coin.symbol);
+        img.style.borderRadius = '6px';
         img.onerror = () => { img.remove(); iconEl.appendChild(mk('i', 'fa-solid fa-cube')); };
         iconEl.appendChild(img);
       }
@@ -1193,7 +1194,7 @@
     const algoInp = mk('input', 'mp-gen-input');
     algoInp.type = 'text';
     algoInp.id = 'gen-algo';
-    algoInp.placeholder = 'argon2id1024';
+    algoInp.placeholder = 'scrypt';
     algoInp.autocomplete = 'off';
     algoInp.spellcheck = false;
     algoInp.value = safe(coin.algorithm || '');
@@ -1282,10 +1283,10 @@
 
     const dlRow = mk('div', 'mp-gen-row mp-gen-dl-row');
     const dlA   = mk('a', 'mp-gen-dl-link');
-    dlA.href   = 'https://github.com/bitweb-project/cpuminer-opt/releases/latest';
+    dlA.href   = 'https://github.com/pudimcoin';
     dlA.target = '_blank';
     dlA.rel    = 'noopener noreferrer';
-    dlA.innerHTML = '<i class="fa-solid fa-download"></i> Download cpuminer-opt (latest release)';
+    dlA.innerHTML = '<i class="fa-solid fa-download"></i> Pudimcoin Miners (GitHub)';
     dlRow.appendChild(dlA);
 
     card.append(row1, stratumRow, row2, cmdRow, dlRow);
@@ -1954,7 +1955,7 @@
     const inp = mk('input', 'mp-addr-input');
     inp.type = 'url';
     inp.id = 'base-url';
-    inp.placeholder = 'https://pool-api.bitwebcore.net';
+    inp.placeholder = window.location.origin;
     inp.autocomplete = 'off';
     inp.spellcheck = false;
     inp.value = S.base || '';

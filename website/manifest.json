@@ -1,41 +1,29 @@
 {
-  "name": "Bitweb Mining Pool",
-  "short_name": "BTE Pool",
-  "description": "Bitweb Mining Pool Frontend",
+  "name": "Pudimcoin Mining Pool",
+  "short_name": "PUDIM Pool",
+  "description": "Pudimcoin Mining Pool Frontend",
   "categories": ["finance"],
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0b1120",
   "theme_color": "#131f33",
   "orientation": "portrait-primary",
-    "icons": [
+  "icons": [
     {
-        "src": "assets/images/logo.svg",
-        "sizes": "any",
-        "type": "image/svg+xml",
-        "purpose": "any"
-    },
-    {
-      "src": "assets/images/bte-icon-180.png",
-      "sizes": "180x180",
+      "src": "assets/images/pudim-icon-128.png",
+      "sizes": "128x128",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "assets/images/bte-icon-192.png",
-      "sizes": "192x192",
+      "src": "assets/images/pudim-icon-256.png",
+      "sizes": "256x256",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "assets/images/bte-icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "assets/images/bte-icon-512.png",
-      "sizes": "512x512",
+      "src": "assets/images/pudim-icon-256.png",
+      "sizes": "256x256",
       "type": "image/png",
       "purpose": "maskable"
     }
