@@ -1147,3 +1147,26 @@ a:hover { text-decoration: underline; }
 .mp-howto-list li + li {
   margin-top: 2px;
 }
+
+.mp-adv-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  margin-bottom: 8px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.mp-adv-toggle:hover {
+  color: var(--text);
+  border-color: var(--tab-active);
+}
+.mp-adv-toggle i {
+  font-size: 0.7rem;
+}

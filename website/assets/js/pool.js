@@ -1264,7 +1264,23 @@
     mpassInp.maxLength = 64;
     mpassGrp.appendChild(mpassInp);
 
-    row2.append(portGrp, modeGrp, algoGrp, archGrp, thrGrp, bsGrp, gpuGrp, diffGrp, mpassGrp);
+    const advToggle = mk('button', 'mp-adv-toggle');
+    advToggle.type = 'button';
+    advToggle.setAttribute('aria-expanded', 'false');
+    const advIcon = mk('i', 'fa-solid fa-chevron-right');
+    advToggle.append(advIcon, txt('span', '', t('start.advanced')));
+
+    const advWrap = mk('div', 'mp-gen-row mp-gen-group--hidden');
+    advWrap.id = 'gen-adv-wrap';
+    advWrap.append(diffGrp, mpassGrp);
+
+    advToggle.addEventListener('click', () => {
+      const open = advWrap.classList.toggle('mp-gen-group--hidden') === false;
+      advToggle.setAttribute('aria-expanded', String(open));
+      advIcon.className = open ? 'fa-solid fa-chevron-down' : 'fa-solid fa-chevron-right';
+    });
+
+    row2.append(portGrp, modeGrp, algoGrp, archGrp, thrGrp, bsGrp, gpuGrp);
 
     const cmdRow = mk('div', 'mp-gen-row');
     const cmdGrp = mk('div', 'mp-gen-group grow');
@@ -1295,7 +1311,7 @@
     });
     guide.appendChild(guideList);
 
-    card.append(row1, stratumRow, row2, cmdRow, dlRow, guide);
+    card.append(row1, stratumRow, row2, advToggle, advWrap, cmdRow, dlRow, guide);
 
     const buildCmd = () => {
       const port    = safe(portSel.value);
