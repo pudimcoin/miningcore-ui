@@ -1297,7 +1297,7 @@
 
     const dlRow = mk('div', 'mp-gen-row mp-gen-dl-row');
     const dlA   = mk('a', 'mp-gen-dl-link');
-    dlA.href   = 'https://github.com/pudimcoin/cpuminer-opt/releases';
+    dlA.href   = 'https://github.com/pudimcoin/cpuminer-opt/releases/latest';
     dlA.target = '_blank';
     dlA.rel    = 'noopener noreferrer';
     dlA.innerHTML = '<i class="fa-solid fa-download"></i> cpuminer-opt (CPU)';
@@ -1330,13 +1330,13 @@
       const mode   = modeSel.value;
 
       if (mode === 'cpu') {
-        dlA.href = 'https://github.com/pudimcoin/cpuminer-opt/releases';
+        dlA.href = 'https://github.com/pudimcoin/cpuminer-opt/releases/latest';
         dlA.innerHTML = '<i class="fa-solid fa-download"></i> cpuminer-opt (CPU)';
       } else if (mode === 'cuda') {
-        dlA.href = 'https://github.com/pudimcoin/ccminer/releases';
+        dlA.href = 'https://github.com/pudimcoin/ccminer/releases/latest';
         dlA.innerHTML = '<i class="fa-solid fa-download"></i> ccminer (NVIDIA)';
       } else {
-        dlA.href = 'https://github.com/pudimcoin/sgminer/releases';
+        dlA.href = 'https://github.com/pudimcoin/sgminer/releases/latest';
         dlA.innerHTML = '<i class="fa-solid fa-download"></i> sgminer (AMD)';
       }
 
