@@ -1,9 +1,0 @@
-name = "miningcore-ui"
-compatibility_date = "2026-05-14"
-
-workers_dev = false
-preview_urls = false
-send_metrics = false
-
-[assets]
-directory = "."
