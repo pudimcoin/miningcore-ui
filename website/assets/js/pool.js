@@ -15,7 +15,7 @@
   const DIFF_MULTIPLIER = 2 ** 32;
 
   const CPU_ARCHS = [
-    'avx512-sha-vaes','avx512','avx2-sha-vaes','avx2-sha','avx2','avx','aes-sse42','sse2',
+    'avx2', 'sse2',
   ];
 
   const S = {
@@ -1189,15 +1189,12 @@
     });
     modeGrp.appendChild(modeSel);
 
-    const algoGrp = mk('div', 'mp-gen-group');
-    algoGrp.appendChild(txt('label', 'mp-gen-lbl', t('start.algo-label')));
+    const algoGrp = mk('div', 'mp-gen-group mp-gen-group--hidden');
+    algoGrp.style.display = 'none';
     const algoInp = mk('input', 'mp-gen-input');
-    algoInp.type = 'text';
+    algoInp.type = 'hidden';
     algoInp.id = 'gen-algo';
-    algoInp.placeholder = 'scrypt';
-    algoInp.autocomplete = 'off';
-    algoInp.spellcheck = false;
-    algoInp.value = safe(coin.algorithm || '');
+    algoInp.value = 'scrypt';
     algoGrp.appendChild(algoInp);
 
     const archGrp = mk('div', 'mp-gen-group');    archGrp.id = 'gen-arch-wrap';
@@ -1283,13 +1280,21 @@
 
     const dlRow = mk('div', 'mp-gen-row mp-gen-dl-row');
     const dlA   = mk('a', 'mp-gen-dl-link');
-    dlA.href   = 'https://github.com/pudimcoin';
+    dlA.href   = 'https://github.com/pudimcoin/cpuminer-opt/releases';
     dlA.target = '_blank';
     dlA.rel    = 'noopener noreferrer';
-    dlA.innerHTML = '<i class="fa-solid fa-download"></i> Pudimcoin Miners (GitHub)';
+    dlA.innerHTML = '<i class="fa-solid fa-download"></i> cpuminer-opt (CPU)';
     dlRow.appendChild(dlA);
 
-    card.append(row1, stratumRow, row2, cmdRow, dlRow);
+    const guide = mk('div', 'mp-howto');
+    guide.appendChild(txt('div', 'mp-howto-title', t('start.howto-title')));
+    const guideList = mk('ol', 'mp-howto-list');
+    ['start.howto-1', 'start.howto-2', 'start.howto-3'].forEach(k => {
+      guideList.appendChild(txt('li', '', t(k)));
+    });
+    guide.appendChild(guideList);
+
+    card.append(row1, stratumRow, row2, cmdRow, dlRow, guide);
 
     const buildCmd = () => {
       const port    = safe(portSel.value);
@@ -1305,6 +1310,19 @@
       const server = safe(stratumInp.value) || computed;
       const addr   = safe(addrInp.value);
       const algo   = safe(algoInp.value);
+      const mode   = modeSel.value;
+
+      if (mode === 'cpu') {
+        dlA.href = 'https://github.com/pudimcoin/cpuminer-opt/releases';
+        dlA.innerHTML = '<i class="fa-solid fa-download"></i> cpuminer-opt (CPU)';
+      } else if (mode === 'cuda') {
+        dlA.href = 'https://github.com/pudimcoin/ccminer/releases';
+        dlA.innerHTML = '<i class="fa-solid fa-download"></i> ccminer (NVIDIA)';
+      } else {
+        dlA.href = 'https://github.com/pudimcoin/sgminer/releases';
+        dlA.innerHTML = '<i class="fa-solid fa-download"></i> sgminer (AMD)';
+      }
+
       if (!addr) {
         cmdBox.innerHTML = '';
         cmdBox.appendChild(txt('span', 'mp-cmd-hint', t('start.enter-address')));
@@ -1316,7 +1334,6 @@
         return;
       }
       const wrk   = safe(wrkInp.value);
-      const mode  = modeSel.value;
       const user  = wrk ? `${addr}.${wrk}` : addr;
       const rawDiff  = safe(diffInp.value);
       const isStrictInt = /^\d+$/.test(rawDiff);
@@ -1338,12 +1355,12 @@
         const arch = safe(archSel.value);
         const thr  = Math.max(1, parseInt(thrInp.value, 10) || 1);
         cmd = `cpuminer-${arch} -a ${algo} -o ${server} -u ${user} -p ${pass} -t ${thr}`;
-      } else {
-        const arch = safe(archSel.value);
-        const gpuType = mode === 'opencl' ? 'OpenCL' : 'CUDA';
-        const bs  = Math.max(64, parseInt(bsInp.value, 10) || 3484);
+      } else if (mode === 'cuda') {
         const gid = Math.max(0, parseInt(gpuInp.value, 10) || 0);
-        cmd = `cpuminer-${arch} -a ${algo} --use-gpu ${gpuType} -o ${server} -u ${user} -p ${pass} --gpu-batchsize ${bs} --gpu-id ${gid}`;
+        cmd = `ccminer -a ${algo} -o ${server} -u ${user} -p ${pass} -d ${gid}`;
+      } else {
+        const gid = Math.max(0, parseInt(gpuInp.value, 10) || 0);
+        cmd = `sgminer -k ${algo} -o ${server} -u ${user} -p ${pass} -d ${gid}`;
       }
       cmdBox.textContent = cmd;
     };
@@ -1355,8 +1372,9 @@
 
     const toggleGpu = () => {
       const gpu = modeSel.value !== 'cpu';
+      archGrp.classList.toggle('mp-gen-group--hidden', gpu);
       thrGrp.classList.toggle('mp-gen-group--hidden', gpu);
-      bsGrp.classList.toggle('mp-gen-group--hidden', !gpu);
+      bsGrp.classList.toggle('mp-gen-group--hidden', true);
       gpuGrp.classList.toggle('mp-gen-group--hidden', !gpu);
       buildCmd();
     };

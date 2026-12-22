@@ -1,4 +1,4 @@
-﻿'use strict';
+'use strict';
 window.mpLang = {
   pt: {
     'lang.name': 'Português',
@@ -98,9 +98,13 @@ window.mpLang = {
     'start.mpass': 'Senha de Pagamento',
     'start.mpass-hint': 'opcional, define o pagamento mín.',
     'start.mpass-placeholder': 'abc123',
-    'start.cpu': 'CPU',
-    'start.gpu-opencl': 'GPU — OpenCL',
-    'start.gpu-cuda': 'GPU — CUDA',
+    'start.cpu': 'CPU (cpuminer-opt)',
+    'start.gpu-opencl': 'GPU — AMD (sgminer)',
+    'start.gpu-cuda': 'GPU — NVIDIA (ccminer)',
+    'start.howto-title': 'Como usar',
+    'start.howto-1': 'Baixe o minerador pelo botão acima e extraia os arquivos em uma pasta.',
+    'start.howto-2': 'Abra o terminal dentro da pasta (no Windows, clique na barra de endereço da pasta, digite cmd e aperte Enter).',
+    'start.howto-3': 'Cole o comando gerado acima no terminal e aperte Enter para começar a minerar (no Linux, use ./ antes do nome do executável).',
     'start.cmd-label': 'Comando',
     'start.copy': 'Copiar',
     'start.copied': 'Copiado!',
@@ -263,11 +267,15 @@ window.mpLang = {
     'start.mpass': 'Payment Password',
     'start.mpass-hint': 'optional, sets min. payout',
     'start.mpass-placeholder': 'abc123',
-    'start.cpu': 'CPU',
-    'start.gpu-opencl': 'GPU — OpenCL',
-    'start.gpu-cuda': 'GPU — CUDA',
+    'start.cpu': 'CPU (cpuminer-opt)',
+    'start.gpu-opencl': 'GPU — AMD (sgminer)',
+    'start.gpu-cuda': 'GPU — NVIDIA (ccminer)',
     'start.cmd-label': 'Command',
     'start.copy': 'Copy',
+    'start.howto-title': 'How to use',
+    'start.howto-1': 'Download the miner using the button above and extract the files into a folder.',
+    'start.howto-2': 'Open a terminal inside that folder (on Windows, click the folder address bar, type cmd and press Enter).',
+    'start.howto-3': 'Paste the command generated above and press Enter to start mining (on Linux, prefix the binary with ./).',
     'start.copied': 'Copied!',
 
     'myminer.title': 'My Miner',

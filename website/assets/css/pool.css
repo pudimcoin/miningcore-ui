@@ -1121,3 +1121,29 @@ a:hover { text-decoration: underline; }
 }
 .mp-footer-link:hover { color: var(--tab-active); text-decoration: none; }
 .mp-footer-link i { font-size: 0.95rem; }
+
+.mp-howto {
+  margin-top: 14px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-card-alt, rgba(148, 163, 184, 0.06));
+}
+.mp-howto-title {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--tab-active);
+  margin-bottom: 6px;
+}
+.mp-howto-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+.mp-howto-list li + li {
+  margin-top: 2px;
+}
